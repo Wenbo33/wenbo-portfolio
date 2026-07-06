@@ -1,8 +1,6 @@
-# Workflow strip update
+# Latest update
 
-The engineering workflow beneath the hero was redesigned as a single informational sequence.
-
-- Removed cell-like borders and vertical dividers.
-- Replaced ambiguous inline arrows with connected line-and-arrow graphics.
-- Kept the process deliberately non-interactive so it cannot be mistaken for navigation.
-- Added a mobile layout that becomes a clear top-to-bottom sequence.
+- Removed visual section-number markers from the site.
+- Updated the self-balancing robot project cover with the latest platform photo.
+- Added a browser-friendly MP4 hardware demonstration to the self-balancing robot case study, with a generated poster frame.
+- Kept the project as an editable static site: update `content.js`, `styles.css`, and `assets/` as needed.

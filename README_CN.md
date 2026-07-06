@@ -22,3 +22,12 @@
 
 - `ROS2 GNSS/IMU Localization` 与 `Optimal Control of Thermal Mixing System` 的图表素材已提高亮度、对比度与锐度。
 - 这两张深色图表在项目卡片中不再使用 `mix-blend-mode: multiply`，避免黑底和细线被页面背景冲淡。
+
+## 2026-07 Parallel Wrist project
+
+新增 `Two-DOF Parallel Wrist Mechanism` 项目：
+
+- 内容在 `content.js` 的 `id: "parallel-wrist"`。
+- 图片素材在 `assets/wrist/`。
+- 技术报告在 `assets/reports/parallel-wrist-mechanism-report.pdf`。
+- Case study 中包含外部视频演示链接和报告链接；项目依据报告中的 2-DOF mobility、SolidWorks Motion Jacobian 和 workspace-to-actuator mapping 整理。

@@ -2,7 +2,6 @@ window.PORTFOLIO = {
   featured: [
     {
       id: "multimaterial-hand",
-      number: "01",
       title: "Multi-Material Sensor-Ready Robotic Hand",
       category: "Mechanical Design · Original design",
       summary: "A compliant robotic hand developed through material, geometry, return-mechanism, and sensor-interface iterations.",
@@ -27,7 +26,6 @@ window.PORTFOLIO = {
     },
     {
       id: "tilt-sensor",
-      number: "02",
       title: "Printable Capacitive Tilt-Sensing Platform",
       category: "Mechanical Design · Multi-material sensing",
       summary: "A 3D-printed capacitive tilt-sensing platform that combines a support-free liquid chamber with two conductive-electrode fabrication routes for later comparison.",
@@ -56,8 +54,32 @@ window.PORTFOLIO = {
       ]
     },
     {
+      id: "self-balancing",
+      title: "Two-Wheel Self-Balancing Robot Control & State Estimation",
+      category: "Robotics & Controls · Embedded control",
+      summary: "A model-based balancing workflow combining MPU6050 state estimation, LQR analysis, Simulink validation, and cascaded PID control.",
+      hero: "assets/robotics/self-balancing-robot-cover.jpg",
+      alt: "Two-wheel self-balancing robot prototype photographed in front of a window",
+      tags: ["MPU6050", "LQR", "Cascaded PID", "Simulink"],
+      objective: "Develop a stable state-estimation and feedback-control framework for a two-wheeled self-balancing robot, including balance correction and differential steering behavior.",
+      contribution: [
+        "Implemented Kalman-filter-based sensor fusion combining accelerometer-derived gravity orientation with gyroscope angular-rate measurements for real-time pitch and roll estimates.",
+        "Modeled the robot as a six-state linear system including translational position and velocity, body pitch angle and angular velocity, and yaw angle and yaw rate.",
+        "Derived the state-space matrices from measured physical parameters including wheel mass, body mass, wheel radius, center-of-mass height, track width, and rotational inertia.",
+        "Verified controllability in MATLAB and tuned LQR Q/R weighting matrices to balance stability, response speed, and control effort.",
+        "Built a MATLAB/Simulink closed-loop model using state integrators, feedback gains, and independent left/right wheel inputs.",
+        "Developed a cascaded PID architecture with a fast inner pitch-stabilization loop and a slower velocity or position-regulation loop."
+      ],
+      approach: "The control structure separates two complementary wheel commands: symmetric wheel torque corrects forward/backward balance, while differential wheel torque creates steering. State estimates from the MPU6050 inform the inner balance loop; the six-state model and LQR gain structure were used in Simulink to study transient displacement and pitch response before implementation.",
+      outcome: "A documented control and state-estimation workflow that connects IMU fusion, linear modeling, controllability analysis, LQR tuning, cascaded PID control, and closed-loop simulation for balancing and steering behavior.",
+      media: [
+        ["assets/robotics/self-balancing-robot-full.jpg", "Robot platform", "Two-wheel self-balancing robot platform used for state-estimation and closed-loop control development."],
+        ["assets/robotics/self-balancing-demo.mp4", "Balance and steering demonstration", "Recorded hardware test of the two-wheel platform during balance-correction and differential-steering validation.", "video", "assets/robotics/self-balancing-demo-poster.jpg"],
+        ["assets/robotics/self-balancing-simulink-lqr.png", "Six-state Simulink LQR model", "Closed-loop MATLAB/Simulink implementation with state integrators, LQR feedback, and left/right wheel control inputs used to evaluate displacement and pitch response."]
+      ]
+    },
+    {
       id: "vision-hand",
-      number: "03",
       title: "Vision-Controlled Cable-Driven Robotic Hand",
       category: "Robotics & Controls · System integration",
       summary: "A modified cable-driven hand connected to real-time webcam gesture tracking and safe, calibrated servo control.",
@@ -80,7 +102,6 @@ window.PORTFOLIO = {
     },
     {
       id: "aerial-ground",
-      number: "04",
       title: "Aerial–Ground Robot: Mechanical Architecture",
       category: "Mechanical Design · System architecture",
       summary: "A multi-mode aerial–ground platform designed to transition between flight, ground navigation, compact storage, and grasping configurations.",
@@ -104,7 +125,6 @@ window.PORTFOLIO = {
     },
     {
       id: "linkage-pushing",
-      number: "05",
       title: "Linkage-Driven Pushing Mechanism",
       category: "Mechanical Design · Motion validation",
       summary: "A compact linkage mechanism developed from kinematic layout through printed prototype assembly and motion validation.",
@@ -128,8 +148,34 @@ window.PORTFOLIO = {
       ]
     },
     {
+      id: "parallel-wrist",
+      title: "Two-DOF Parallel Wrist Mechanism",
+      category: "Robotics & Controls · Kinematics",
+      summary: "A compact closed-chain wrist mechanism that converts two prismatic inputs into coupled pitch and yaw orientation control.",
+      hero: "assets/wrist/parallel-wrist-hero.png",
+      alt: "CAD model of a two degree-of-freedom parallel wrist mechanism with two linear guide inputs",
+      tags: ["Parallel kinematics", "SolidWorks Motion", "Jacobian analysis"],
+      objective: "Design and analyze a compact two-DOF parallel wrist mechanism that transforms two linear actuator inputs into controlled pitch and yaw output motion.",
+      contribution: [
+        "Modeled a nine-component closed-chain mechanism with two prismatic guide inputs and revolute transmission joints.",
+        "Decomposed the system into pitch and yaw slider-crank branches plus a central 5R spherical transmission mechanism for mobility analysis.",
+        "Applied the Grübler–Kutzbach criterion to verify one degree of freedom in each input branch and two overall output degrees of freedom.",
+        "Built a SolidWorks Motion model and extracted numerical Jacobian terms from pitch-only, yaw-only, and dual-input simulations.",
+        "Checked configuration-dependent coupling, non-singularity across the tested motion range, and the nonlinear mapping from a circular orientation boundary to motor space."
+      ],
+      approach: "The two sliding inputs independently drive pitch-related and yaw-related transmission branches. SolidWorks Motion Analysis was used to apply unit actuator velocities, measure output angular responses, and form a numerical Jacobian over the workspace. A circular task-space orientation boundary was then mapped to corresponding actuator displacements to study the input-output relationship.",
+      outcome: "A documented 2-DOF parallel wrist concept with validated mobility, configuration-dependent Jacobian behavior, non-singular motion over the tested range, and a numerical task-space-to-actuator-space mapping.",
+      report: "assets/reports/parallel-wrist-mechanism-report.pdf",
+      demo: "https://youtu.be/MwBUF31cPe0",
+      media: [
+        ["assets/wrist/parallel-wrist-input-branches.png", "Pitch and yaw input branches", "Two slider-crank-like transmission branches convert independent linear inputs into pitch-related and yaw-related motion."],
+        ["assets/wrist/parallel-wrist-5r-spherical.png", "Central 5R spherical transmission", "The central revolute-joint structure provides the coupled two-axis orientation transmission."],
+        ["assets/wrist/parallel-wrist-jacobian-response.png", "Numerical Jacobian response", "SolidWorks Motion output angular velocities under pitch-only, yaw-only, and dual-input conditions were used to extract configuration-dependent Jacobian behavior."],
+        ["assets/wrist/parallel-wrist-workspace-mapping.png", "Workspace-to-actuator mapping", "A circular pitch-yaw task-space boundary maps to an approximately elliptical actuator-space trajectory, demonstrating nonlinear input-output behavior."]
+      ]
+    },
+    {
       id: "ur5e",
-      number: "06",
       title: "UR5e Kinematics, IK & Trajectory Control",
       category: "Robotics & Controls · Simulation",
       summary: "Forward kinematics, iterative inverse kinematics, and trajectory tracking for a simulated UR5e spray-path task.",
@@ -154,7 +200,6 @@ window.PORTFOLIO = {
     }
   ],
   robotics: [
-    { title: "Two-Wheel Self-Balancing Robot", label: "Embedded control", summary: "STM32-based IMU attitude estimation and cascaded PID control for two-wheel self-balancing.", tags: ["STM32", "IMU / DMP", "Cascaded PID"], image: "assets/robotics/self-balancing-robot.jpg" },
     { title: "ROS2 GNSS/IMU Localization", label: "Sensor fusion", summary: "A ROS2 workflow combining GNSS and IMU measurements with calibration checks and Kalman filtering for localization analysis.", tags: ["ROS2", "GNSS + IMU", "Kalman filter"], image: "assets/robotics/magnetometer-calibration.png" },
     { title: "Optimal Control of Thermal Mixing System", label: "Control design", summary: "A Simulink plant model used to compare PID and LQR strategies for safe temperature tracking.", tags: ["MATLAB", "Simulink", "PID + LQR"], image: "assets/thermal/control-response.png" }
   ],

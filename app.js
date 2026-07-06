@@ -7,8 +7,10 @@ const PROJECT_VISUALS = {
   "multimaterial-hand": { fit: "cover", theme: "photo" },
   "tilt-sensor": { fit: "contain", theme: "technical" },
   "vision-hand": { fit: "cover", theme: "dark-photo" },
+  "self-balancing": { fit: "cover", theme: "dark-photo" },
   "aerial-ground": { fit: "contain", theme: "diagram" },
   "linkage-pushing": { fit: "contain", theme: "technical" },
+  "parallel-wrist": { fit: "contain", theme: "diagram" },
   "ur5e": { fit: "contain", theme: "diagram" }
 };
 
@@ -24,7 +26,7 @@ function compactVisualClass(item) {
 }
 
 const featuredCard = project => `
-  <article class="featured-card reveal ${visualClass(project)}">
+  <article class="featured-card reveal ${visualClass(project)}" data-project-card="${project.id}">
     <button class="project-open" type="button" data-project="${project.id}" aria-label="Open ${esc(project.title)} case study">
       <figure class="project-media">
         <img src="${project.hero}" alt="${esc(project.alt)}" loading="lazy" />
@@ -53,10 +55,9 @@ const compactCard = item => `
     </div>
   </article>`;
 
-const chapterHeader = (number, label, description, modifier = "") => `
+const chapterHeader = (label, description, modifier = "") => `
   <header class="chapter-heading ${modifier} reveal">
     <p class="chapter-mark">
-      <span class="chapter-index">${number}</span>
       <span class="chapter-label">${label}</span>
     </p>
     <p class="chapter-description">${description}</p>
@@ -110,23 +111,22 @@ $("#main").innerHTML = `
   </section>
 
   <section class="section category" id="mechanical">
-    ${chapterHeader("01", "Mechanical Design<br />&amp; Prototyping", "Mechanism design, sensor prototypes, and robotic structures developed with manufacturing, assembly, and system interfaces in view.", "chapter-heading-mechanical")}
+    ${chapterHeader("Mechanical Design<br />&amp; Prototyping", "Mechanism design, sensor prototypes, and robotic structures developed with manufacturing, assembly, and system interfaces in view.", "chapter-heading-mechanical")}
     <div class="featured-grid mechanical-project-grid">
       ${data.featured.filter(p => ["multimaterial-hand", "tilt-sensor", "aerial-ground", "linkage-pushing"].includes(p.id)).map(featuredCard).join("")}
     </div>
   </section>
 
   <section class="section category dark" id="robotics">
-    ${chapterHeader("02", "Robotics<br />&amp; Controls", "Control work across vision teleoperation, embedded stabilization, localization, robot kinematics, and optimal control.")}
+    ${chapterHeader("Robotics<br />&amp; Controls", "Control work across vision teleoperation, embedded stabilization, localization, robot kinematics, and optimal control.")}
     <div class="compact-grid robotics-grid">
-      ${featuredCard(data.featured.find(p => p.id === "vision-hand"))}
-      ${featuredCard(data.featured.find(p => p.id === "ur5e"))}
+      ${["vision-hand", "self-balancing", "ur5e", "parallel-wrist"].map(id => featuredCard(data.featured.find(p => p.id === id))).join("")}
       ${data.robotics.map(compactCard).join("")}
     </div>
   </section>
 
   <section class="section category" id="experience">
-    ${chapterHeader("03", "Additional<br />Experience", "Hands-on experience with manufacturing systems, motion logic, machine troubleshooting, and industrial automation.")}
+    ${chapterHeader("Additional<br />Experience", "Hands-on experience with manufacturing systems, motion logic, machine troubleshooting, and industrial automation.")}
     <div class="compact-grid experience-grid">${data.experience.map(compactCard).join("")}</div>
   </section>
 
@@ -136,14 +136,14 @@ $("#main").innerHTML = `
       <figcaption><span>Wenbo Cai</span><b>Boston, MA</b></figcaption>
     </figure>
     <div class="about-copy reveal">
-      <p class="chapter-mark chapter-mark-inline"><span class="chapter-index">04</span><span class="chapter-label">About</span></p>
+      <p class="chapter-mark chapter-mark-inline"><span class="chapter-label">About</span></p>
       <p>I’m pursuing an M.S. in Mechanical Engineering at Northeastern University and working as a researcher in the BEST Group. I’m seeking robotics, mechatronics, and mechanical design roles where I can connect physical design with controls, rather than hand work off at the subsystem boundary.</p>
       <div class="about-facts"><p><span>Education</span>M.S. Mechanical Engineering, Northeastern University · GPA 3.92</p><p><span>Current</span>Researcher, BEST Group · February 2026–Present</p><p><span>Focus</span>Mechanical design · Prototyping · Robotics controls · System integration</p><p><span>Based</span>Boston, Massachusetts</p></div>
     </div>
   </section>
 
   <section class="section resume" id="resume">
-    ${chapterHeader("05", "Resume", "Mechanical design and manufacturing experience backed by robotics controls, embedded systems, and hands-on validation.")}
+    ${chapterHeader("Resume", "Mechanical design and manufacturing experience backed by robotics controls, embedded systems, and hands-on validation.")}
     <div class="resume-profile reveal">
       <div class="resume-intro">
         <p class="micro">Current resume</p>
@@ -161,7 +161,7 @@ $("#main").innerHTML = `
 
   <section class="contact" id="contact">
     <div class="contact-inner">
-      ${chapterHeader("06", "Contact", "Open to robotics, mechatronics, and mechanical design opportunities.", "chapter-heading-contact")}
+      ${chapterHeader("Contact", "Open to robotics, mechatronics, and mechanical design opportunities.", "chapter-heading-contact")}
       <div class="contact-links"><a href="mailto:cai.wenb@northeastern.edu">cai.wenb@northeastern.edu <span>↗</span></a><a href="tel:+18579199671">+1 (857) 919-9671 <span>↗</span></a><a href="https://www.linkedin.com/in/wenbo-cai" target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a></div>
     </div>
   </section>`;
@@ -170,9 +170,9 @@ const dialog = $("#project-dialog");
 const dialogContent = $("#dialog-content");
 
 function mediaClasses(title, type) {
-  const wide = ["SolidWorks design", "Assembly drawing", "Structural analysis", "Motion demonstration"].includes(title);
-  const portrait = title === "Assembled prototype";
-  const technical = ["SolidWorks design", "Assembly drawing", "Structural analysis", "5-axis toolpath generation", "Electrode toolpath layout", "CAD view", "System CAD", "Task-space setup", "Simulation model", "Circular tracking"].includes(title);
+  const wide = ["SolidWorks design", "Assembly drawing", "Structural analysis", "Motion demonstration", "Six-state Simulink LQR model", "Pitch and yaw input branches", "Numerical Jacobian response", "Workspace-to-actuator mapping"].includes(title);
+  const portrait = ["Assembled prototype", "Balance and steering demonstration"].includes(title);
+  const technical = ["SolidWorks design", "Assembly drawing", "Structural analysis", "5-axis toolpath generation", "Electrode toolpath layout", "CAD view", "System CAD", "Task-space setup", "Simulation model", "Circular tracking", "Six-state Simulink LQR model", "Numerical Jacobian response", "Workspace-to-actuator mapping"].includes(title);
   return `${wide ? "media-wide" : ""} ${portrait ? "media-portrait" : ""} ${technical ? "media-technical" : "media-photo"} ${type === "video" ? "media-video" : ""}`.trim();
 }
 
@@ -190,6 +190,7 @@ function openProject(id) {
   const p = data.featured.find(project => project.id === id);
   if (!p) return;
   const visual = PROJECT_VISUALS[p.id] || { fit: "cover", theme: "photo" };
+  dialog.dataset.project = p.id;
   dialogContent.innerHTML = `
     <header class="dialog-hero"><p class="micro">${esc(p.category)}</p><h2 id="dialog-title">${esc(p.title)}</h2><p>${esc(p.summary)}</p></header>
     <figure class="dialog-lead fit-${visual.fit} theme-${visual.theme}"><img src="${p.hero}" alt="${esc(p.alt)}" /></figure>
@@ -198,7 +199,7 @@ function openProject(id) {
       <section><p class="micro">Objective</p><h3>${esc(p.objective)}</h3></section>
       <section><p class="micro">My contribution</p><ul>${p.contribution.map(item => `<li>${esc(item)}</li>`).join("")}</ul></section>
       <section><p class="micro">Design / control approach</p><p>${esc(p.approach)}</p></section>
-      <section><p class="micro">Outcome</p><p>${esc(p.outcome)}</p>${p.report ? `<a class="text-link" href="${p.report}" target="_blank">Read technical report <span>↗</span></a>` : ""}</section>
+      <section><p class="micro">Outcome</p><p>${esc(p.outcome)}</p><div class="project-links">${p.report ? `<a class="text-link" href="${p.report}" target="_blank">Read technical report <span>↗</span></a>` : ""}${p.demo ? `<a class="text-link" href="${p.demo}" target="_blank" rel="noreferrer">Watch demonstration <span>↗</span></a>` : ""}</div></section>
     </div>
     <div class="dialog-gallery">${p.media.map(renderMedia).join("")}</div>`;
   dialog.showModal();
@@ -212,7 +213,7 @@ document.addEventListener("click", event => {
 
 $(".dialog-close").addEventListener("click", () => dialog.close());
 dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
-dialog.addEventListener("close", () => document.body.classList.remove("dialog-open"));
+dialog.addEventListener("close", () => { document.body.classList.remove("dialog-open"); delete dialog.dataset.project; });
 
 const menuButton = $(".menu-button");
 menuButton.addEventListener("click", () => {
