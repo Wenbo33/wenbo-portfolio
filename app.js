@@ -74,10 +74,11 @@ $("#main").innerHTML = `
         <p class="kicker">Mechanical Engineering · Mechatronics <span>Boston, MA</span></p>
         <h1>Wenbo Cai</h1>
         <p class="hero-lede">M.S. Mechanical Engineering student at Northeastern University focused on robotic mechanisms, rapid hardware prototyping, and the sensing and control systems that make them work.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#mechanical">Explore projects <span>↓</span></a>
-          <a class="button button-secondary" href="assets/resume/Wenbo_Cai_Resume.pdf" target="_blank">View resume <span>↗</span></a>
+        <div class="hero-actions" aria-label="Start here">
+          <a class="button button-primary button-explore" href="#mechanical"><span class="button-copy"><small>Start here</small>Explore projects</span><b aria-hidden="true">↓</b></a>
+          <a class="button button-secondary" href="assets/resume/Wenbo_Cai_Resume.pdf" target="_blank"><span class="button-copy"><small>Background</small>View resume</span><b aria-hidden="true">↗</b></a>
         </div>
+        <p class="hero-guidance">Browse project case studies, design work, and control systems.</p>
       </div>
       <p class="hero-video-label"><span>Live system</span>Vision-Controlled Cable-Driven Robotic Hand</p>
     </div>

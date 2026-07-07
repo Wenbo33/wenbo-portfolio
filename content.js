@@ -141,7 +141,6 @@ window.PORTFOLIO = {
       approach: "The mechanism couples an articulated linkage with a geared transmission to convert input motion into a controlled pushing trajectory. CAD motion studies and physical assembly were used together to evaluate the design.",
       outcome: "A functional prototype used to validate kinematics, fabrication strategy, and the relationship between input actuation and pushing motion.",
       media: [
-        ["assets/linkage/linkage-pushing-mechanism.jpg", "Assembled prototype", "Linkage-driven pushing mechanism assembled from printed components, gears, and fasteners."],
         ["assets/linkage/linkage-toolpath-layout.png", "Toolpath layout", "Mastercam toolpath layout generated for machining linkage components."],
         ["assets/linkage/linkage-cam-simulation.png", "CAM simulation", "Machining simulation showing the programmed toolpaths and selected component features."],
         ["assets/linkage/linkage-motion-demo.mp4", "Motion demonstration", "Recorded prototype test showing the geared linkage converting input motion into the pushing cycle.", "video", "assets/linkage/linkage-motion-demo-poster.jpg"]
